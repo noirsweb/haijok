@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAIJOK Discord Server</title>
+<meta name="claude:search" content="A Japanese sticker-style website for HAIJOK, an Asian Discord server, in black and white on grid paper. Visitors read about the server, rules, roles, channels and events, draw a fortune, play a little tune and join by invite link.">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--paper:#efede8;--pink:#ffc9d3;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;line-height:1.6;color:var(--ink);background:var(--paper) linear-gradient(#0000001a 1px,transparent 1px) 0 0/26px 26px;background-image:linear-gradient(#0000001a 1px,transparent 1px),linear-gradient(90deg,#0000001a 1px,transparent 1px);overflow-x:hidden}
+h1,h2,h3,.pop{font-family:'Mochiy Pop One',sans-serif;font-weight:400;line-height:1.3}
+a{color:inherit}
+section{max-width:960px;margin:0 auto;padding:48px 18px}
+h2{font-size:28px;text-align:center;margin-bottom:22px}
+h2 small{display:block;font-size:13px;letter-spacing:.3em}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 6px 0 var(--ink);padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.btn{display:inline-block;font:400 16px 'Mochiy Pop One',sans-serif;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:99px;padding:12px 24px;box-shadow:4px 5px 0 #0004;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:hover{transform:translateY(-3px) rotate(-2deg)}
+:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#live[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;gap:18px;padding:10px 16px;overflow-x:auto;white-space:nowrap;align-items:center}
+nav a{text-decoration:none;font-weight:900;font-size:14px}
+nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
+.hero{text-align:center;padding-top:26px}
+.hero img{width:100%;display:block;border:4px solid var(--ink);border-radius:18px;box-shadow:7px 8px 0 var(--ink);transform:rotate(-.8deg)}
+.hero p{margin:24px 0 18px;font-size:18px;font-weight:700}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tape{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:8px 0;border-block:6px dotted #fff;transform:rotate(-1.5deg);margin:0 -10px}
+.tape span{display:inline-block;animation:run 24s linear infinite;font-family:'Mochiy Pop One'}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<nav><a href="#home">★ HAIJOK</a><a href="#about">About</a><a href="#rules">Rules</a><a href="#roles">Roles</a><a href="#rooms">Channels</a><a href="#events">Events</a><a href="#staff">Staff</a><a href="#luck">Fortune</a><a href="#join">Join</a></nav>
+<section class="hero" id="home">
+<h1><img src="banner.jpg" alt="HAIJOK banner with sticker cats, stars and grid paper"></h1>
+<p>ようこそ！ Welcome to HAIJOK, an Asian Discord server for chatting, sharing and being a little silly.<br><small>★ Since 21 May 2026 ★</small></p>
+<div class="row"><a class="btn" href="https://discord.gg/haijok" target="_blank" rel="noopener">Join the server 🐾</a><a class="btn alt" href="#about">Look around</a></div>
+</section>
+<div id="live" class="row" hidden style="margin:0 18px 30px">
+<div class="card"><b class="pop" id="on"></b> 🟢 online now</div>
+<div class="card"><b class="pop" id="all"></b> 🐾 members</div></div>
+<div class="tape" aria-hidden="true"><span id="tp"></span></div>
+
+<section id="about"><h2><small>じこしょうかい</small>About us</h2>
+<p class="card" style="text-align:center;margin-bottom:22px">HAIJOK is an Asian Discord community, created on <b>21 May 2026</b>.</p>
+<div class="grid">
+<div class="card"><h3>💬 Chat</h3><p>Talk about your day, your favorite things, or nothing at all.</p></div>
+<div class="card"><h3>🎨 Create</h3><p>Post drawings, edits, photos and music. Kind feedback only.</p></div>
+<div class="card"><h3>🎮 Play</h3><p>Find teammates, join voice and hang out on game nights.</p></div>
+</div></section>
+
+<style>.rules{list-style:none;padding:0;counter-reset:r}.rules li{counter-increment:r;display:flex;gap:14px;padding:12px 0;border-bottom:2px dashed #0005}.rules li:last-child{border:0}.rules li::before{content:counter(r,cjk-ideographic);font:400 20px 'Mochiy Pop One';background:var(--ink);color:#fff;border-radius:50%;min-width:40px;height:40px;display:grid;place-items:center}</style>
+<section id="rules"><h2><small>おやくそく</small>Rules</h2>
+<ol class="rules card">
+<li><div><b>Be kind.</b> No bullying, hate or harassment.</div></li>
+<li><div><b>Keep it safe.</b> No NSFW, gore or shock content.</div></li>
+<li><div><b>No spam.</b> No ads or invite links without permission.</div></li>
+<li><div><b>Protect privacy.</b> Never share anyone's personal info.</div></li>
+<li><div><b>Right room.</b> Post in the channel that fits.</div></li>
+<li><div><b>Follow Discord's Terms</b> and listen to the mods.</div></li>
+</ol></section>
+
+<section id="roles"><h2><small>やくわり</small>Roles</h2>
+<div class="grid">
+<div class="card"><h3>👑 Boss Cat</h3><p>Server owner.</p></div>
+<div class="card"><h3>🛡️ Guard Cat</h3><p>Moderators who keep things peaceful.</p></div>
+<div class="card"><h3>⭐ Star Cat</h3><p>Active members and event winners.</p></div>
+<div class="card"><h3>🐱 Kitten</h3><p>New friends. Everyone starts here.</p></div>
+</div></section>
+
+<section id="rooms"><h2><small>へや</small>Channels</h2>
+<div class="grid">
+<div class="card"><h3>ᶻz · Start here</h3><p># wlc</p><p>📢 ୧、haijok</p><p>📢 ʚ、prtnrs</p></div>
+<div class="card"><h3>୨୧ · News</h3><p>📢 . ◇ , ᶻz . annc</p><p>📢 , mail : ◇</p><p>📢 ∬ . gwys</p></div>
+<div class="card"><h3>× • · Info</h3><p>☑️ . ∬ . book</p><p>📢 . 🏯 . updates</p><p># 、help</p></div>
+<div class="card"><h3>× • · Chat</h3><p># ꒱ . chat</p><p># ʚ、lang、learn</p><p># ㅠ . . meme</p></div>
+<div class="card"><h3>ฅ · Share</h3><p># ⊧ . pics</p><p># . 🥢 . foods</p><p># 、bday</p></div>
+<div class="card"><h3>୨୧ · Icons</h3><p># 、pfps、po</p></div>
+<div class="card"><h3>୨୧ · Members</h3><p># ︵intros</p><p># 、boost</p><p># . perks</p><p>🔊 ／livestreams</p></div>
+<div class="card"><h3>× • · Games</h3><p># ⁺₊games</p><p># 、level</p><p>🔊 /gaming</p></div>
+<div class="card"><h3>୨୧ · Hangout</h3><p>🔊 ꒱ . study</p><p>🔊 . $ . ③ . lounge!</p><p>🔊 . 001 . night</p></div>
+<div class="card"><h3>୨୧ · Voice</h3><p>🔊 、vc</p><p>🔊 、vc²</p><p>🔊 、vc³</p><p>🔊 、・︵Join to Create</p></div>
+</div></section>
+
+<section id="events"><h2><small>イベント</small>Events</h2>
+<div class="grid">
+<div class="card"><h3>Friday Game Night</h3><p>Party games in voice chat.</p></div>
+<div class="card"><h3>Sunday Movie Club</h3><p>Vote, watch and talk together.</p></div>
+<div class="card"><h3>Monthly Art Contest</h3><p>One theme, winners get Star Cat.</p></div>
+</div></section>
+
+<section id="staff"><h2><small>スタッフ</small>Staff</h2>
+<div class="grid" style="text-align:center">
+<div class="card"><h3>👑</h3><p><b>Owner</b><br>Name coming soon</p></div>
+<div class="card"><h3>🛡️</h3><p><b>Moderator</b><br>Name coming soon</p></div>
+<div class="card"><h3>🎉</h3><p><b>Event host</b><br>Name coming soon</p></div>
+</div></section>
+
+<style>#slip{font:400 40px 'Mochiy Pop One';margin:6px 0}#luck .card{text-align:center;max-width:420px;margin:auto}.shake{animation:sh .6s}@keyframes sh{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}</style>
+<section id="luck"><h2><small>おみくじ</small>Cat Fortune</h2>
+<div class="card" id="box"><div id="slip">🐱？</div><p id="msg" aria-live="polite">Tap to draw today's luck.</p><p><button class="btn" id="draw">Draw fortune</button></p></div></section>
+
+<style>.faq details{border-bottom:2px dashed #0005;padding:10px 0}.faq summary{cursor:pointer;font-weight:900}</style>
+<section class="faq"><h2><small>しつもん</small>FAQ</h2><div class="card">
+<details><summary>Is it free?</summary><p>Yes, joining is free.</p></details>
+<details><summary>How do I get roles?</summary><p>Everyone starts as Kitten. Be active and join events to earn more.</p></details>
+<details><summary>How do I report a problem?</summary><p>Send a message to a moderator.</p></details>
+</div></section>
+
+<style>#join{text-align:center}#join .card{background:var(--ink);color:#fff;box-shadow:7px 8px 0 #0004;padding:34px 18px}#join .btn{background:#fff;color:var(--ink);margin:6px}footer{text-align:center;padding:10px 16px 100px;font-weight:900}</style>
+<section id="join"><div class="card"><h2><small>いっしょにあそぼ</small>Come join us!</h2><p>discord.gg/haijok</p><a class="btn" href="https://discord.gg/haijok" target="_blank" rel="noopener">Join now</a><button class="btn" id="copy">Copy invite</button></div></section>
+<footer>ハイジョク ★ HAIJOK · またね！</footer>
+
+<style>#disc{position:fixed;right:14px;bottom:14px;z-index:6;width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px #0006;cursor:pointer;color:var(--ink);font-size:18px;background:radial-gradient(circle,#fff 0 30%,#111 32% 45%,#444 47%,#111 50% 100%)}#disc.on{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.fall{position:fixed;top:-30px;pointer-events:none;z-index:4;animation:fall linear forwards}@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}.paw{position:absolute;pointer-events:none;z-index:7;animation:fade .8s forwards}@keyframes fade{to{opacity:0;transform:translateY(-30px)}}</style>
+<button id="disc" aria-label="Play or stop music" aria-pressed="false">♪</button>
+<script>
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('tp').textContent='★ WELCOME ★ ようこそ ★ NYA~ ★ HAIJOK '.repeat(12);
+const F=[['大吉','Great luck! Someone will love your meme.'],['中吉','Good luck. A new friend is near.'],['小吉','Small luck. Snacks taste extra good.'],['吉','Nice day for game night.'],['末吉','Luck arrives later. Take a cat nap.']];
+$('draw').onclick=()=>{const f=F[Math.random()*F.length|0];$('box').classList.remove('shake');void $('box').offsetWidth;$('box').classList.add('shake');$('slip').textContent=f[0];$('msg').textContent=f[1]};
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('https://discord.gg/haijok');b.textContent='Copied!'}catch{b.textContent='Select the link above'}};
+let ctx,timer,n=0;const N=[523,659,784,880,784,659,587,440];
+$('disc').onclick=()=>{const d=$('disc');if(timer){clearInterval(timer);timer=0}else{ctx=ctx||new AudioContext();ctx.resume();timer=setInterval(()=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.value=N[n++%N.length];g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.7)},360)}d.classList.toggle('on',!!timer);d.setAttribute('aria-pressed',!!timer)};
+function drop(cls,txt,x,y){const s=document.createElement('span');s.className=cls;s.textContent=txt;s.setAttribute('aria-hidden','true');s.style.left=x;if(y)s.style.top=y;else s.style.animationDuration=7+Math.random()*6+'s';document.body.append(s);s.onanimationend=()=>s.remove()}
+if(!calm){setInterval(()=>{if(!document.hidden)drop('fall',['✿','★','✦','🐾'][Math.random()*4|0],Math.random()*95+'vw')},800);addEventListener('click',e=>drop('paw','🐾',e.pageX-10+'px',e.pageY-14+'px'))}
+</script>
+<script>
+// Live counts: works when the site is on your own hosting
+async function counts(){try{const r=await fetch('https://discord.com/api/v10/invites/haijok?with_counts=true');if(!r.ok)return;const d=await r.json();if(d.approximate_member_count==null)return;document.getElementById('on').textContent=d.approximate_presence_count;document.getElementById('all').textContent=d.approximate_member_count;document.getElementById('live').hidden=false}catch{}}
+counts();setInterval(counts,60000);
+</script>
+</body>
+</html>
