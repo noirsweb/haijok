@@ -39,7 +39,7 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 .tape span{display:inline-block;animation:run 24s linear infinite;font-family:'Mochiy Pop One'}
 @keyframes run{to{transform:translateX(-50%)}}
 </style>
-<nav><a href="#home">★ HAIJOK</a><a href="#about">About</a><a href="#rules">Rules</a><a href="#roles">Roles</a><a href="#rooms">Channels</a><a href="#staff">Staff</a><a href="#luck">Fortune</a><a href="#join">Join</a></nav>
+<nav><a href="#home">★ HAIJOK</a><a href="#about">About</a><a href="#rules">Rules</a><a href="#roles">Roles</a><a href="#rooms">Channels</a><a href="#top">Ranking</a><a href="#staff">Staff</a><a href="#luck">Fortune</a><a href="#join">Join</a></nav>
 <section class="hero" id="home">
 <h1><img src="banner.jpg" alt="HAIJOK banner with sticker cats, stars and grid paper"></h1>
 <p>ようこそ！ Welcome to HAIJOK, an Asian Discord server for chatting, sharing and being a little silly.<br><small>★ Since 21 May 2026 ★</small></p>
@@ -91,6 +91,9 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 <div class="card"><h3>୨୧ · Voice</h3><p>🔊 、vc</p><p>🔊 、vc²</p><p>🔊 、vc³</p><p>🔊 、・︵Join to Create</p></div>
 </div></section>
 
+<section id="top"><h2><small>ランキング</small>Top chatters today</h2>
+<div class="card"><ol id="ranks" style="padding-left:28px;overflow-wrap:anywhere"></ol><p id="rankinfo" style="text-align:center">The ranking is coming soon.</p></div></section>
+
 <section id="staff"><h2><small>スタッフ</small>Staff</h2>
 <div class="grid" style="text-align:center">
 <div class="card"><h3>👑</h3><p><b>Owner</b><br>Name coming soon</p></div>
@@ -129,6 +132,13 @@ if(!calm){setInterval(()=>{if(!document.hidden)drop('fall',['✿','★','✦','�
 // Live counts: works when the site is on your own hosting
 async function counts(){try{const r=await fetch('https://discord.com/api/v10/invites/haijok?with_counts=true');if(!r.ok)return;const d=await r.json();if(d.approximate_member_count==null)return;document.getElementById('on').textContent=d.approximate_presence_count;document.getElementById('all').textContent=d.approximate_member_count;document.getElementById('live').hidden=false}catch{}}
 counts();setInterval(counts,60000);
+</script>
+<script>
+// Daily ranking, written to leaderboard.json by GitHub Actions
+async function ranks(){try{const r=await fetch('https://raw.githubusercontent.com/noirsweb/haijok/main/leaderboard.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+document.getElementById('ranks').replaceChildren(...d.top.map((m,i)=>{const li=document.createElement('li');li.textContent=(['🥇 ','🥈 ','🥉 '][i]||'')+m.name+' · '+m.messages;return li}));
+document.getElementById('rankinfo').textContent=(d.top.length?'':'No messages yet. ')+d.date+' · updated '+d.updated+' (UTC+8)'}catch{}}
+ranks();setInterval(ranks,300000);
 </script>
 </body>
 </html>
