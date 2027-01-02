@@ -101,6 +101,7 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 #ranks b,#ranks small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ranks small{color:#b5bac1}
 </style>
+<style>.vp{display:flex;align-items:center;gap:8px;margin-top:8px;min-width:0}.vp img{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);flex:none}.vp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
 <section id="voice" hidden><h2><small>ボイス</small>In voice now</h2>
 <div class="grid" id="vcs"></div></section>
 
@@ -159,8 +160,8 @@ let guildId;
 async function voice(){const box=document.getElementById('voice');try{
 if(!guildId){const i=await fetch('https://discord.com/api/v10/invites/haijok');if(!i.ok)return;guildId=(await i.json()).guild.id}
 const r=await fetch('https://discord.com/api/guilds/'+guildId+'/widget.json',{cache:'no-store'});if(!r.ok){box.hidden=true;return}
-const d=await r.json(),count={};(d.members||[]).forEach(m=>{if(m.channel_id)count[m.channel_id]=(count[m.channel_id]||0)+1});
-const cards=(d.channels||[]).filter(c=>count[c.id]).sort((a,b)=>a.position-b.position).map(c=>{const card=document.createElement('div');card.className='card';const n=document.createElement('b');n.textContent='🔊 '+c.name;const p=document.createElement('p');p.textContent='🟢 '+count[c.id]+' in voice';card.append(n,p);return card});
+const d=await r.json(),people={};(d.members||[]).forEach(m=>{if(m.channel_id)(people[m.channel_id]=people[m.channel_id]||[]).push(m)});
+const cards=(d.channels||[]).filter(c=>people[c.id]).sort((a,b)=>a.position-b.position).map(c=>{const card=document.createElement('div');card.className='card';const n=document.createElement('b');n.textContent='🔊 '+c.name;const p=document.createElement('p');p.textContent='🟢 '+people[c.id].length+' in voice';card.append(n,p,...people[c.id].map(m=>{const row=document.createElement('div');row.className='vp';const img=document.createElement('img');img.alt='';img.onerror=()=>img.remove();img.src=m.avatar_url;const who=document.createElement('span');who.textContent=m.nick||m.username;row.append(img,who);return row}));return card});
 document.getElementById('vcs').replaceChildren(...cards);box.hidden=!cards.length}catch{box.hidden=true}}
 voice();setInterval(voice,60000);
 </script>
