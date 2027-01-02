@@ -180,20 +180,23 @@ document.getElementById('vcs').replaceChildren(...cards);box.hidden=!cards.lengt
 voice();setInterval(voice,60000);
 </script>
 <style>#enter{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff0f4f5;text-align:center;padding:20px}#enter[hidden]{display:none}#enter .plain{background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:var(--ink)}#yt{width:100%;height:220px;border:0;border-radius:12px}</style>
-<div id="enter" role="dialog" aria-label="Welcome" hidden><div style="font-size:64px">🌸</div><h2 style="margin:0">ようこそ<br>HAIJOK</h2><button class="btn" id="go">Enter HAIJOK 🌸</button><button class="plain" id="quiet">Enter without music</button></div>
+<div id="enter" role="dialog" aria-label="Welcome" hidden><div style="font-size:64px">🌸</div><h2 style="margin:0">ようこそ<br>HAIJOK</h2><button class="btn" id="go">Enter HAIJOK 🌸</button><small>Tap to enter with music</small></div>
 <script>
 // Background song through the official YouTube player; browsers need a tap before sound
-(()=>{const $=i=>document.getElementById(i),disc=$('disc');let player,ready=false,wanted=false,playing=false;
+(()=>{const $=i=>document.getElementById(i),disc=$('disc');let player,ready=false,stopped=false,playing=false;
 const show=on=>{playing=on;disc.classList.toggle('on',on);disc.setAttribute('aria-pressed',on);disc.textContent=on?'❚❚':'♪'};
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:'BCaIO1yELbQ',playerVars:{playsinline:1,rel:0},events:{
-onReady:()=>{ready=true;if(wanted)player.playVideo()},
-onStateChange:e=>{if(e.data===0){player.seekTo(0);player.playVideo()}else if(e.data===1){wanted=true;show(true)}else if(e.data===2)show(false)},
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:'BCaIO1yELbQ',playerVars:{playsinline:1,rel:0,autoplay:1},events:{
+onReady:()=>{ready=true;if(!stopped)player.playVideo()},
+onStateChange:e=>{if(e.data===0){player.seekTo(0);player.playVideo()}else if(e.data===1){stopped=false;show(true);close()}else if(e.data===2)show(false)},
 onError:()=>{$('ytlink').textContent='This song cannot play here. Open it on YouTube'}}})};
-const play=()=>{wanted=true;if(ready)player.playVideo()};
-disc.onclick=()=>{if(playing){wanted=false;player.pauseVideo()}else play()};
+const play=()=>{stopped=false;if(ready)player.playVideo()};
+disc.onclick=e=>{e.stopPropagation();if(playing){stopped=true;player.pauseVideo()}else play()};
+// If sound was blocked or interrupted, start again on the next tap or when the page comes back
+addEventListener('click',()=>{if(!stopped&&!playing)play()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!stopped)play()});
 const close=()=>{$('enter').hidden=true;document.body.style.overflow=''};
 $('enter').hidden=false;document.body.style.overflow='hidden';$('go').focus();
-$('go').onclick=()=>{play();close()};$('quiet').onclick=close;
+$('go').onclick=()=>{play();close()};
 const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t)})();
 </script>
 </body>
