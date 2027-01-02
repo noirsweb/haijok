@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HAIJOK music (sample)</title>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{font:500 14px/1.4 'Zen Maru Gothic',sans-serif;color:var(--ink);background:#efede8;background-image:linear-gradient(#0000001a 1px,transparent 1px),linear-gradient(90deg,#0000001a 1px,transparent 1px);background-size:26px 26px;padding:18px 14px 140px}
+main{max-width:620px;margin:auto}
+h1{font:400 24px 'Mochiy Pop One',sans-serif;text-align:center}
+.sub{text-align:center;margin-bottom:14px}
+form{display:flex;gap:8px;margin-bottom:12px}
+input{flex:1;min-width:0;border:3px solid var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-size:16px}
+button{font:900 14px 'Zen Maru Gothic',sans-serif;border:3px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;padding:7px 16px;cursor:pointer}
+button:disabled{opacity:.35}
+#list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+#list button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;color:var(--ink);border-radius:16px;padding:6px;box-shadow:3px 3px 0 var(--ink)}
+#list button.on{background:#ffc9d3}
+.art{width:42px;height:42px;border-radius:10px;flex:none;background:#eee;object-fit:cover;display:grid;place-items:center}
+.txt{min-width:0}
+.txt b,.txt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+#player{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px 14px;text-align:center}
+#player audio{width:100%;max-width:600px;height:38px}
+#player a{color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>♪ HAIJOK Music</h1>
+<p class="sub">おんがく · sample page</p>
+<form id="find"><input id="q" type="search" placeholder="Search songs or artists" aria-label="Search songs or artists"><button>Search</button></form>
+<p class="sub" id="msg" aria-live="polite">Loading trending songs…</p>
+<ol id="list"></ol>
+<nav><button id="prev" disabled>← Back</button><span id="page"></span><button id="next" disabled>Next →</button></nav>
+<p class="sub" style="margin-top:14px">Music from <a href="https://audius.co" target="_blank" rel="noopener">Audius</a></p>
+</main>
+<div id="player"><p id="now">Tap a song to play</p><audio id="audio" controls></audio></div>
+<script>
+const API='https://api.audius.co/v1',APP='app_name=haijok',$=i=>document.getElementById(i);
+let songs=[],page=0,current=null,request=0;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function render(){
+  const pages=Math.max(1,Math.ceil(songs.length/10));
+  $('list').replaceChildren(...songs.slice(page*10,page*10+10).map(s=>{
+    const li=el('li'),b=el('button',s.id===current?'on':''),txt=el('span','txt'),art=el('span','art','🎵');
+    const src=s.artwork&&s.artwork['150x150'];
+    if(src){const img=el('img','art');img.alt='';img.src=src;img.onerror=()=>img.replaceWith(art);b.append(img)}else b.append(art);
+    txt.append(el('b','',s.title),el('small','',s.user.name));b.append(txt);b.onclick=()=>play(s);li.append(b);return li}));
+  $('page').textContent=(page+1)+' / '+pages;
+  $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+}
+function play(s){
+  current=s.id;$('audio').src=API+'/tracks/'+s.id+'/stream?'+APP;
+  $('audio').play().catch(()=>{$('now').textContent='Press play, or try another song'});
+  const a=el('a','',s.title+' · '+s.user.name);a.href='https://audius.co'+(s.permalink||'');a.target='_blank';a.rel='noopener';
+  $('now').replaceChildren(a);render();
+}
+$('audio').onended=()=>{const i=songs.findIndex(s=>s.id===current);if(i>=0&&songs[i+1]){page=Math.floor((i+1)/10);play(songs[i+1])}};
+$('audio').onerror=()=>{$('now').textContent="This song couldn't play. Try another."};
+async function load(q){
+  const mine=++request;$('msg').textContent=q?'Searching…':'Loading trending songs…';
+  try{
+    const r=await fetch(API+(q?'/tracks/search?query='+encodeURIComponent(q)+'&limit=100&':'/tracks/trending?limit=100&')+APP);
+    if(!r.ok)throw 0;
+    const d=await r.json();if(mine!==request)return;
+    songs=(d.data||[]).filter(s=>s.is_streamable!==false&&!s.is_stream_gated&&s.user);page=0;render();
+    $('msg').textContent=songs.length?(q?'Results for “'+q+'”':'Trending now'):'No songs found. Try another word.';
+  }catch{if(mine===request)$('msg').textContent="Couldn't load music. Please try again."}
+}
+$('find').onsubmit=e=>{e.preventDefault();load($('q').value.trim());$('q').blur()};
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+load('');
+</script>
+</body>
+</html>
