@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preload" as="script" href="https://www.youtube.com/iframe_api">
 <meta name="description" content="HAIJOK is an Asian Discord server for chatting, art, games and voice hangouts, created on 21 May 2026. Join with discord.gg/haijok.">
 <link rel="canonical" href="https://haijok.github.io/">
 <meta property="og:type" content="website">
@@ -60,7 +63,7 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 <div class="card"><b class="pop" id="on"></b> 🟢 online now</div>
 <div class="card"><b class="pop" id="all"></b> 🐾 members</div></div>
 <div class="card" id="song" style="width:232px;margin:0 auto 30px;text-align:center;padding:12px">
-<div style="height:200px"><div id="yt"></div></div>
+<div style="height:200px"><iframe id="yt" width="200" height="200" title="10CM Spring Snow" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/BCaIO1yELbQ?enablejsapi=1&playsinline=1&rel=0&autoplay=1&controls=0&origin=https://haijok.github.io"></iframe></div>
 <b class="pop" style="font-size:12px;display:block;margin:6px 0">🌸 10CM · Spring Snow</b>
 <div style="display:flex;align-items:center;gap:8px"><button id="pp" aria-label="Play or pause">▶</button><input id="seek" type="range" min="0" max="100" value="0" aria-label="Move forward or back in the song"></div>
 <a id="ytlink" href="https://www.youtube.com/watch?v=BCaIO1yELbQ" target="_blank" rel="noopener" style="font-size:11px">Open on YouTube</a></div>
@@ -192,7 +195,7 @@ voice();setInterval(voice,60000);
 // Background song through the official YouTube player; browsers need a tap before sound
 (()=>{const $=i=>document.getElementById(i),disc=$('disc');let player,ready=false,stopped=false,playing=false;
 const show=on=>{playing=on;disc.classList.toggle('on',on);disc.setAttribute('aria-pressed',on);disc.textContent=on?'❚❚':'♪';$('pp').textContent=on?'❚❚':'▶'};
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:'BCaIO1yELbQ',width:200,height:200,playerVars:{playsinline:1,rel:0,autoplay:1,controls:0},events:{
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{events:{
 onReady:()=>{ready=true;if(!stopped)player.playVideo()},
 onStateChange:e=>{if(e.data===0){player.seekTo(0);player.playVideo()}else if(e.data===1){stopped=false;show(true);close()}else if(e.data===2){if(playing&&!document.hidden)stopped=true;show(false)}},
 onError:()=>{$('ytlink').textContent='This song cannot play here. Open it on YouTube'}}})};
@@ -206,9 +209,9 @@ setInterval(()=>{if(ready&&!dragging&&player.getDuration())seek.value=player.get
 // If sound was blocked or interrupted, start again on the next tap or when the page comes back
 addEventListener('click',e=>{if(!stopped&&!playing&&!e.target.closest('#ytlink'))play()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!stopped)play()});
-const close=()=>{$('enter').hidden=true;document.body.style.overflow=''};
-$('enter').hidden=false;document.body.style.overflow='hidden';$('go').focus();
-$('go').onclick=()=>{play();close()};
+const close=()=>{$('enter').hidden=true;document.documentElement.style.overflow=''};
+$('enter').hidden=false;document.documentElement.style.overflow='hidden';scrollTo(0,0);$('go').focus();
+$('enter').onclick=()=>{play();close()};
 const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t)})();
 </script>
 <style>#couple{position:fixed;left:0;bottom:0;width:100%;height:87px;z-index:5;pointer-events:none}#couple{overflow:visible}#couple .girl,#couple .boy{pointer-events:auto;cursor:pointer}
