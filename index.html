@@ -91,8 +91,19 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 <div class="card"><h3>୨୧ · Voice</h3><p>🔊 、vc</p><p>🔊 、vc²</p><p>🔊 、vc³</p><p>🔊 、・︵Join to Create</p></div>
 </div></section>
 
+<style>
+#ranks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:18px;margin:12px 0 18px}
+#ranks li{position:relative;text-align:center;border:3px solid var(--ink);border-radius:22px;padding:22px 8px 12px;background:#fff;box-shadow:4px 5px 0 var(--ink);overflow-wrap:anywhere;transform:rotate(-1.5deg)}
+#ranks li:nth-child(even){transform:rotate(1.5deg)}
+#ranks li:first-child{grid-column:1/-1;background:var(--pink)}
+#ranks .face{width:76px;height:76px;margin:0 auto 8px;border:3px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;overflow:hidden}
+#ranks .face img{width:100%;height:100%;object-fit:cover}
+#ranks li:first-child .face{width:104px;height:104px}
+#ranks .medal{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;white-space:nowrap}
+#ranks b{display:block}
+</style>
 <section id="top"><h2><small>ランキング</small>Top chatters today</h2>
-<div class="card"><ol id="ranks" style="padding-left:28px;overflow-wrap:anywhere"></ol><p id="rankinfo" style="text-align:center">The ranking is coming soon.</p></div></section>
+<div class="card"><ol id="ranks"></ol><p id="rankinfo" style="text-align:center">The ranking is coming soon.</p></div></section>
 
 <section id="staff"><h2><small>スタッフ</small>Staff</h2>
 <div class="grid" style="text-align:center">
@@ -136,8 +147,8 @@ counts();setInterval(counts,60000);
 <script>
 // Daily ranking, written to leaderboard.json by GitHub Actions
 async function ranks(){try{const r=await fetch('https://raw.githubusercontent.com/noirsweb/haijok/main/leaderboard.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
-document.getElementById('ranks').replaceChildren(...d.top.map((m,i)=>{const li=document.createElement('li');li.textContent=(['🥇 ','🥈 ','🥉 '][i]||'')+m.name+' · '+m.messages;return li}));
-document.getElementById('rankinfo').textContent=(d.top.length?'':'No messages yet. ')+d.date+' · updated '+d.updated+' (UTC+8)'}catch{}}
+document.getElementById('ranks').replaceChildren(...d.top.map((m,i)=>{const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};const li=el('li'),face=el('div','face','🐱');if(m.avatar){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=m.avatar}li.append(el('span','medal',['🥇 1','🥈 2','🥉 3'][i]||'🐾 '+(i+1)),face,el('b','',m.name),el('small','',m.messages+' messages'));return li}));
+document.getElementById('rankinfo').textContent=(d.top.length?'':'No messages yet. ')+d.date+' · updated '+d.updated}catch{}}
 ranks();setInterval(ranks,300000);
 </script>
 </body>

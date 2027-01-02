@@ -24,6 +24,13 @@ def get(path, token):
     raise RuntimeError("Discord kept rate limiting; try again later")
 
 
+def avatar(a):
+    cdn = "https://cdn.discordapp.com/"
+    if a.get("avatar"):
+        return f"{cdn}avatars/{a['id']}/{a['avatar']}.png?size=128"
+    return f"{cdn}embed/avatars/{(int(a['id']) >> 22) % 6}.png"
+
+
 def main(token, now=None, fetch=get):
     now = now or datetime.now(TZ)
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -31,7 +38,7 @@ def main(token, now=None, fetch=get):
     guild = fetch(f"/invites/{INVITE}", token)["guild"]["id"]
     rooms = [c for c in fetch(f"/guilds/{guild}/channels", token) if c["type"] in (0, 2, 5)]
     rooms += fetch(f"/guilds/{guild}/threads/active", token)["threads"]
-    counts, names, read = Counter(), {}, 0
+    counts, names, pics, read = Counter(), {}, {}, 0
     for room in rooms:
         after = first_id
         while True:
@@ -49,13 +56,14 @@ def main(token, now=None, fetch=get):
                     continue
                 counts[a["id"]] += 1
                 names[a["id"]] = a.get("global_name") or a["username"]
+                pics[a["id"]] = avatar(a)
             if len(batch) < 100:
                 break
             after = max(int(m["id"]) for m in batch)
     if not read:
         raise RuntimeError("The bot could not read any channel. Check its permissions.")
     return {"date": start.strftime("%Y-%m-%d"), "updated": now.strftime("%H:%M"),
-            "top": [{"name": names[u], "messages": n} for u, n in counts.most_common(10)]}
+            "top": [{"name": names[u], "avatar": pics[u], "messages": n} for u, n in counts.most_common(10)]}
 
 
 if __name__ == "__main__":
