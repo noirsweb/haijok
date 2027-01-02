@@ -13,13 +13,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HAIJOK","alternateName":"HAIJOK Asian Discord Server","url":"https://haijok.github.io/"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HAIJOK | Asian Discord Server</title>
-<meta name="claude:search" content="A Japanese sticker-style website for HAIJOK, an Asian Discord server, in black and white on grid paper. Visitors read about the server, rules, roles and channels, draw a fortune, play a little tune and join by invite link.">
+<meta name="claude:search" content="A Japanese sticker-style website for HAIJOK, an Asian Discord server, in black and white on grid paper. Visitors read about the server, rules, roles and channels, draw a fortune, listen to a song and join by invite link.">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141414;--paper:#efede8;--pink:#ffc9d3;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;line-height:1.6;color:var(--ink);background:var(--paper) linear-gradient(#0000001a 1px,transparent 1px) 0 0/26px 26px;background-image:linear-gradient(#0000001a 1px,transparent 1px),linear-gradient(90deg,#0000001a 1px,transparent 1px);overflow-x:hidden}
+html,body{overflow-x:clip}
+section{scroll-margin-top:50px}
+body{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;line-height:1.6;color:var(--ink);background:var(--paper) linear-gradient(#0000001a 1px,transparent 1px) 0 0/26px 26px;background-image:linear-gradient(#0000001a 1px,transparent 1px),linear-gradient(90deg,#0000001a 1px,transparent 1px)}
 h1,h2,h3,.pop{font-family:'Mochiy Pop One',sans-serif;font-weight:400;line-height:1.3}
 a{color:inherit}
 section{max-width:960px;margin:0 auto;padding:48px 18px}
@@ -166,8 +168,11 @@ counts();setInterval(counts,60000);
 // Daily ranking, written to leaderboard.json by GitHub Actions
 async function ranks(){try{const r=await fetch('https://raw.githubusercontent.com/haijok/haijok.github.io/main/leaderboard.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
 const show=(id,list)=>document.getElementById(id).replaceChildren(...list.map((m,i)=>{const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};const li=el('li'),face=el('div','face','🐱');if(m.avatar){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=m.avatar}const who=el('div','who');who.append(el('b','',m.name),el('small','',m.messages+' msgs'));li.title=m.name;li.append(el('span','medal',['🥇','🥈','🥉'][i]||i+1),face,who);return li}));
-show('ranks',d.top);if(d.week){show('weekranks',d.week.top);document.getElementById('weekinfo').textContent='Since Monday '+d.week.start+' · updated '+d.date+' '+d.updated}
-document.getElementById('rankinfo').textContent=(d.top.length?'':'No messages yet. ')+d.date+' · updated '+d.updated}catch{}}
+// Days and weeks start at midnight UTC+8, so old lists are cleared until the next update
+const now=new Date(Date.now()+288e5),today=now.toISOString().slice(0,10),monday=new Date(now-(now.getUTCDay()+6)%7*864e5).toISOString().slice(0,10);
+const at=' · updated '+d.date+' '+d.updated,list=d.date===today?d.top:[];
+show('ranks',list);document.getElementById('rankinfo').textContent=d.date===today?(list.length?'':'No messages yet. ')+d.date+' · updated '+d.updated:'A new day! The ranking updates soon.';
+if(d.week){const same=d.week.start===monday;show('weekranks',same?d.week.top:[]);document.getElementById('weekinfo').textContent=same?'Since Monday '+d.week.start+at:'A new week! The ranking updates soon.'}}catch{}}
 ranks();setInterval(ranks,300000);
 </script>
 <script>
@@ -189,7 +194,7 @@ voice();setInterval(voice,60000);
 const show=on=>{playing=on;disc.classList.toggle('on',on);disc.setAttribute('aria-pressed',on);disc.textContent=on?'❚❚':'♪';$('pp').textContent=on?'❚❚':'▶'};
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:'BCaIO1yELbQ',width:200,height:200,playerVars:{playsinline:1,rel:0,autoplay:1,controls:0},events:{
 onReady:()=>{ready=true;if(!stopped)player.playVideo()},
-onStateChange:e=>{if(e.data===0){player.seekTo(0);player.playVideo()}else if(e.data===1){stopped=false;show(true);close()}else if(e.data===2)show(false)},
+onStateChange:e=>{if(e.data===0){player.seekTo(0);player.playVideo()}else if(e.data===1){stopped=false;show(true);close()}else if(e.data===2){if(playing&&!document.hidden)stopped=true;show(false)}},
 onError:()=>{$('ytlink').textContent='This song cannot play here. Open it on YouTube'}}})};
 const play=()=>{stopped=false;if(ready)player.playVideo()};
 disc.onclick=e=>{e.stopPropagation();if(playing){stopped=true;player.pauseVideo()}else play()};
@@ -199,7 +204,7 @@ seek.oninput=()=>{dragging=true};
 seek.onchange=()=>{dragging=false;if(ready)player.seekTo(seek.value/100*player.getDuration(),true)};
 setInterval(()=>{if(ready&&!dragging&&player.getDuration())seek.value=player.getCurrentTime()/player.getDuration()*100},500);
 // If sound was blocked or interrupted, start again on the next tap or when the page comes back
-addEventListener('click',()=>{if(!stopped&&!playing)play()});
+addEventListener('click',e=>{if(!stopped&&!playing&&!e.target.closest('#ytlink'))play()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!stopped)play()});
 const close=()=>{$('enter').hidden=true;document.body.style.overflow=''};
 $('enter').hidden=false;document.body.style.overflow='hidden';$('go').focus();
@@ -216,7 +221,7 @@ const t=document.createElement('script');t.src='https://www.youtube.com/iframe_a
 @keyframes wv{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
 #couple.waving .wave,#couple.waving .wave2,#couple.rainy .umb{opacity:1}
 #couple.close .girl,#couple.rainy .girl{translate:9px 0;rotate:6deg}#couple.close .boy,#couple.rainy .boy{translate:-9px 0;rotate:-6deg}
-#couple .love{opacity:0;transform-box:fill-box}#couple .l1{opacity:1}
+#couple .love{opacity:0;transform-box:fill-box}#couple .wave,#couple .wave2{pointer-events:none}
 #couple.close .love,#couple.jump .love,#couple.rainy .love{animation:float 1.6s ease-out infinite}#couple .l2{animation-delay:.5s!important}#couple .l3{animation-delay:1s!important}
 @keyframes float{0%{opacity:0;transform:translate(0,8px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-26px) scale(1.5)}}
 #couple.jump{animation:hop .45s ease-in-out 3}@keyframes hop{50%{transform:translateY(-12px)}}#couple .eye{transform-box:fill-box;transform-origin:center;transform:translate(var(--x,0px),var(--y,0px))}#couple .eye ellipse{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}.snow{width:7px;height:7px;border-radius:50%;background:#fff;border:1px solid #9fb6cf}.snow:nth-of-type(3n){width:4px;height:4px}.snow:nth-of-type(5n){width:10px;height:10px}</style>
@@ -256,6 +261,7 @@ const frame=now=>{
   if(c.getAttribute('class')!==state)c.setAttribute('class',state);
   if(!calm)requestAnimationFrame(frame);
 };
+if(calm)addEventListener('resize',()=>requestAnimationFrame(frame));
 requestAnimationFrame(frame)})();
 </script>
 </body>
