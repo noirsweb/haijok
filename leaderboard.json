@@ -1,16 +1,16 @@
 {
  "date": "2027-01-02",
- "updated": "13:57",
+ "updated": "14:22",
  "top": [
   {
    "name": "YUVII~",
-   "avatar": "https://cdn.discordapp.com/avatars/935045362501169242/97fbd07c6ce65a918c52429fc3b7e06a.png?size=128",
-   "messages": 638
+   "avatar": "https://cdn.discordapp.com/avatars/935045362501169242/acecbd620c51ae754c05fb30a12f4861.png?size=128",
+   "messages": 651
   },
   {
    "name": "𝕸𝖆𝖛 ⋆⭒˚.⋆ 🐧 ⋆⭒˚.⋆",
    "avatar": "https://cdn.discordapp.com/avatars/1493342529620410391/52004c294c17ae2af5bc63b1f36a05e8.png?size=128",
-   "messages": 511
+   "messages": 513
   },
   {
    "name": "Sneak",
@@ -20,7 +20,7 @@
   {
    "name": "꧁愛𝐘𝐎𝐑𝐈𝐈𝐂𝐇𝐈🤍",
    "avatar": "https://cdn.discordapp.com/avatars/1379795416693866619/1b99d635a5e018e374191ec195f87004.png?size=128",
-   "messages": 334
+   "messages": 385
   },
   {
    "name": "Carina",
@@ -50,7 +50,62 @@
   {
    "name": "Silence",
    "avatar": "https://cdn.discordapp.com/avatars/480066233346162688/7190416f744f5212de611982fc5d2b48.png?size=128",
-   "messages": 154
+   "messages": 162
   }
- ]
+ ],
+ "week": {
+  "start": "2026-12-28",
+  "top": [
+   {
+    "name": "꧁愛𝐘𝐎𝐑𝐈𝐈𝐂𝐇𝐈🤍",
+    "avatar": "https://cdn.discordapp.com/avatars/1379795416693866619/1b99d635a5e018e374191ec195f87004.png?size=128",
+    "messages": 4662
+   },
+   {
+    "name": "YUVII~",
+    "avatar": "https://cdn.discordapp.com/avatars/935045362501169242/acecbd620c51ae754c05fb30a12f4861.png?size=128",
+    "messages": 3727
+   },
+   {
+    "name": "Nezuko",
+    "avatar": "https://cdn.discordapp.com/avatars/1262330214097092668/feb51b477cd8323f0f4ef70775d78d32.png?size=128",
+    "messages": 3155
+   },
+   {
+    "name": "୭ ˚. ᵎᵎNoir ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა",
+    "avatar": "https://cdn.discordapp.com/avatars/1486362700169613332/3c35fed2dd7c9c22b2cacad2d60b3076.png?size=128",
+    "messages": 2352
+   },
+   {
+    "name": "Cruk_89",
+    "avatar": "https://cdn.discordapp.com/avatars/1206797295824273458/b57323044a41ddb0237613ef065e2147.png?size=128",
+    "messages": 1915
+   },
+   {
+    "name": "See Bio",
+    "avatar": "https://cdn.discordapp.com/avatars/1569685331819757570/1c42ffe821ed5d3bab5e828a1d93a747.png?size=128",
+    "messages": 1461
+   },
+   {
+    "name": "𝕸𝖆𝖛 ⋆⭒˚.⋆ 🐧 ⋆⭒˚.⋆",
+    "avatar": "https://cdn.discordapp.com/avatars/1493342529620410391/52004c294c17ae2af5bc63b1f36a05e8.png?size=128",
+    "messages": 1398
+   },
+   {
+    "name": "ℓily",
+    "avatar": "https://cdn.discordapp.com/avatars/1484293815815635166/163160666445ca9f47c8cc62965d292e.png?size=128",
+    "messages": 1397
+   },
+   {
+    "name": "Sneak",
+    "avatar": "https://cdn.discordapp.com/avatars/766665246550654986/8d9de6c429571a9738af9f47b3f395a7.png?size=128",
+    "messages": 1379
+   },
+   {
+    "name": "MABYN",
+    "avatar": "https://cdn.discordapp.com/avatars/1569364996889124965/35a10630f8fd0ec0198419aa639a39dd.png?size=128",
+    "messages": 1222
+   }
+  ]
+ }
 }
