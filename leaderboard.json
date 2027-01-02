@@ -1,11 +1,11 @@
 {
  "date": "2027-01-02",
- "updated": "18:50",
+ "updated": "19:48",
  "top": [
   {
    "name": "YUVII~",
    "avatar": "https://cdn.discordapp.com/avatars/935045362501169242/1284998d1db1c7c6208e2282967bde92.png?size=128",
-   "messages": 865
+   "messages": 875
   },
   {
    "name": "𝕸𝖆𝖛 ⋆⭒˚.⋆ 🐧 ⋆⭒˚.⋆",
@@ -38,6 +38,11 @@
    "messages": 268
   },
   {
+   "name": "୭ ˚. ᵎᵎNoir ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა",
+   "avatar": "https://cdn.discordapp.com/avatars/1486362700169613332/3c35fed2dd7c9c22b2cacad2d60b3076.png?size=128",
+   "messages": 232
+  },
+  {
    "name": "sze",
    "avatar": "https://cdn.discordapp.com/avatars/780054580913504256/04112c5e8b2f88b5049d1815b6cb8895.png?size=128",
    "messages": 228
@@ -46,11 +51,6 @@
    "name": "Silence",
    "avatar": "https://cdn.discordapp.com/avatars/480066233346162688/7190416f744f5212de611982fc5d2b48.png?size=128",
    "messages": 199
-  },
-  {
-   "name": "୭ ˚. ᵎᵎNoir ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა",
-   "avatar": "https://cdn.discordapp.com/avatars/1486362700169613332/3c35fed2dd7c9c22b2cacad2d60b3076.png?size=128",
-   "messages": 193
   }
  ],
  "week": {
@@ -64,7 +64,7 @@
    {
     "name": "YUVII~",
     "avatar": "https://cdn.discordapp.com/avatars/935045362501169242/1284998d1db1c7c6208e2282967bde92.png?size=128",
-    "messages": 3941
+    "messages": 3951
    },
    {
     "name": "Nezuko",
@@ -74,7 +74,7 @@
    {
     "name": "୭ ˚. ᵎᵎNoir ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა",
     "avatar": "https://cdn.discordapp.com/avatars/1486362700169613332/3c35fed2dd7c9c22b2cacad2d60b3076.png?size=128",
-    "messages": 2484
+    "messages": 2523
    },
    {
     "name": "Cruk_89",
