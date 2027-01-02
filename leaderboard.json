@@ -1,11 +1,11 @@
 {
  "date": "2027-01-02",
- "updated": "13:00",
+ "updated": "13:57",
  "top": [
   {
    "name": "YUVII~",
    "avatar": "https://cdn.discordapp.com/avatars/935045362501169242/97fbd07c6ce65a918c52429fc3b7e06a.png?size=128",
-   "messages": 630
+   "messages": 638
   },
   {
    "name": "𝕸𝖆𝖛 ⋆⭒˚.⋆ 🐧 ⋆⭒˚.⋆",
@@ -16,6 +16,11 @@
    "name": "Sneak",
    "avatar": "https://cdn.discordapp.com/avatars/766665246550654986/8d9de6c429571a9738af9f47b3f395a7.png?size=128",
    "messages": 406
+  },
+  {
+   "name": "꧁愛𝐘𝐎𝐑𝐈𝐈𝐂𝐇𝐈🤍",
+   "avatar": "https://cdn.discordapp.com/avatars/1379795416693866619/1b99d635a5e018e374191ec195f87004.png?size=128",
+   "messages": 334
   },
   {
    "name": "Carina",
@@ -33,11 +38,6 @@
    "messages": 247
   },
   {
-   "name": "꧁愛𝐘𝐎𝐑𝐈𝐈𝐂𝐇𝐈🤍",
-   "avatar": "https://cdn.discordapp.com/avatars/1379795416693866619/c76253e6f4d8e0ab39d4bb2acd41e267.png?size=128",
-   "messages": 230
-  },
-  {
    "name": "sze",
    "avatar": "https://cdn.discordapp.com/avatars/780054580913504256/04112c5e8b2f88b5049d1815b6cb8895.png?size=128",
    "messages": 228
@@ -50,7 +50,7 @@
   {
    "name": "Silence",
    "avatar": "https://cdn.discordapp.com/avatars/480066233346162688/7190416f744f5212de611982fc5d2b48.png?size=128",
-   "messages": 150
+   "messages": 154
   }
  ]
 }
