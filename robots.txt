@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haijok.github.io/sitemap.xml
