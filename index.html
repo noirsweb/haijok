@@ -171,11 +171,13 @@ counts();setInterval(counts,60000);
 // Daily ranking, written to leaderboard.json by GitHub Actions
 async function ranks(){try{const r=await fetch('https://raw.githubusercontent.com/haijok/haijok.github.io/main/leaderboard.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
 const show=(id,list)=>document.getElementById(id).replaceChildren(...list.map((m,i)=>{const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};const li=el('li'),face=el('div','face','🐱');if(m.avatar){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=m.avatar}const who=el('div','who');who.append(el('b','',m.name),el('small','',m.messages+' msgs'));li.title=m.name;li.append(el('span','medal',['🥇','🥈','🥉'][i]||i+1),face,who);return li}));
-// Days and weeks start at midnight UTC+8, so old lists are cleared until the next update
-const now=new Date(Date.now()+288e5),today=now.toISOString().slice(0,10),monday=new Date(now-(now.getUTCDay()+6)%7*864e5).toISOString().slice(0,10);
-const at=' · updated '+d.date+' '+d.updated,list=d.date===today?d.top:[];
-show('ranks',list);document.getElementById('rankinfo').textContent=d.date===today?(list.length?'':'No messages yet. ')+d.date+' · updated '+d.updated:'A new day! The ranking updates soon.';
-if(d.week){const same=d.week.start===monday;show('weekranks',same?d.week.top:[]);document.getElementById('weekinfo').textContent=same?'Since Monday '+d.week.start+at:'A new week! The ranking updates soon.'}}catch{}}
+// Today's list starts at the visitor's own midnight; the week starts Monday midnight UTC+8
+const pad=n=>String(n).padStart(2,'0'),local=t=>t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+const day=d.days&&d.days[String(-new Date().getTimezoneOffset())],u=new Date((d.ts||0)*1000),upd=d.ts?' · updated '+local(u)+' '+pad(u.getHours())+':'+pad(u.getMinutes()):'';
+const fresh=day&&day.date===local(new Date()),list=fresh?day.top:[];
+show('ranks',list);document.getElementById('rankinfo').textContent=fresh?(list.length?'':'No messages yet. ')+day.date+upd:'A new day! The ranking updates soon.';
+const now=new Date(Date.now()+288e5),monday=new Date(now-(now.getUTCDay()+6)%7*864e5).toISOString().slice(0,10);
+if(d.week){const same=d.week.start===monday;show('weekranks',same?d.week.top:[]);document.getElementById('weekinfo').textContent=same?'Since Monday '+d.week.start+upd:'A new week! The ranking updates soon.'}}catch{}}
 ranks();setInterval(ranks,300000);
 </script>
 <script>
