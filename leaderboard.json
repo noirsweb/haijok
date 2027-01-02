@@ -1,31 +1,41 @@
 {
  "date": "2027-01-02",
- "updated": "11:09",
+ "updated": "12:03",
  "top": [
   {
    "name": "YUVII~",
    "avatar": "https://cdn.discordapp.com/avatars/935045362501169242/97fbd07c6ce65a918c52429fc3b7e06a.png?size=128",
-   "messages": 489
+   "messages": 581
   },
   {
    "name": "𝕸𝖆𝖛 ⋆⭒˚.⋆ 🐧 ⋆⭒˚.⋆",
    "avatar": "https://cdn.discordapp.com/avatars/1493342529620410391/52004c294c17ae2af5bc63b1f36a05e8.png?size=128",
-   "messages": 420
+   "messages": 501
   },
   {
    "name": "Sneak",
    "avatar": "https://cdn.discordapp.com/avatars/766665246550654986/8d9de6c429571a9738af9f47b3f395a7.png?size=128",
-   "messages": 248
+   "messages": 350
   },
   {
    "name": "承瑄 ！",
    "avatar": "https://cdn.discordapp.com/avatars/1130880858157498519/de7502aba0256cea223397aa071df52d.png?size=128",
-   "messages": 212
+   "messages": 261
+  },
+  {
+   "name": "‘ Xuan Yue ,",
+   "avatar": "https://cdn.discordapp.com/avatars/1404411845762220068/d2d153942d59724893f96117aa56e976.png?size=128",
+   "messages": 246
+  },
+  {
+   "name": "Carina",
+   "avatar": "https://cdn.discordapp.com/avatars/771618514061623327/906e20f077c114a6092d0639294d9152.png?size=128",
+   "messages": 242
   },
   {
    "name": "sze",
    "avatar": "https://cdn.discordapp.com/avatars/780054580913504256/04112c5e8b2f88b5049d1815b6cb8895.png?size=128",
-   "messages": 211
+   "messages": 224
   },
   {
    "name": "꧁愛𝐘𝐎𝐑𝐈𝐈𝐂𝐇𝐈🤍",
@@ -33,24 +43,14 @@
    "messages": 201
   },
   {
-   "name": "‘ yuxing ,",
-   "avatar": "https://cdn.discordapp.com/avatars/1404411845762220068/a_39ac6ef371d788ae13778615fea713db.png?size=128",
-   "messages": 200
-  },
-  {
    "name": "Beetle",
    "avatar": "https://cdn.discordapp.com/avatars/1256325254033313862/de952f4b793dfab53823608c94b28039.png?size=128",
    "messages": 180
   },
   {
-   "name": "Carina",
-   "avatar": "https://cdn.discordapp.com/avatars/771618514061623327/906e20f077c114a6092d0639294d9152.png?size=128",
-   "messages": 161
-  },
-  {
-   "name": "bawn",
-   "avatar": "https://cdn.discordapp.com/avatars/201160287687147520/40e038647cd72cb5dae082bef3931aa8.png?size=128",
-   "messages": 148
+   "name": "Silence",
+   "avatar": "https://cdn.discordapp.com/avatars/480066233346162688/7190416f744f5212de611982fc5d2b48.png?size=128",
+   "messages": 149
   }
  ]
 }
