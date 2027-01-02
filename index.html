@@ -141,7 +141,7 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 <section id="join"><div class="card"><h2><small>いっしょにあそぼ</small>Come join us!</h2><p>discord.gg/haijok</p><a class="btn" href="https://discord.gg/haijok" target="_blank" rel="noopener">Join now</a><button class="btn" id="copy">Copy invite</button></div></section>
 <footer>ハイジョク ★ HAIJOK · またね！</footer>
 
-<style>#disc{position:fixed;right:14px;bottom:14px;z-index:6;width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px #0006;cursor:pointer;color:var(--ink);font-size:18px;background:radial-gradient(circle,#fff 0 30%,#111 32% 45%,#444 47%,#111 50% 100%)}#disc.on{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.fall{position:fixed;top:-30px;pointer-events:none;z-index:4;animation:fall linear forwards}@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}.paw{position:absolute;pointer-events:none;z-index:7;animation:fade .8s forwards}@keyframes fade{to{opacity:0;transform:translateY(-30px)}}</style>
+<style>#disc{position:fixed;right:14px;bottom:14px;z-index:6;width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px #0006;cursor:pointer;color:var(--ink);font-size:18px;background:radial-gradient(circle,#fff 0 30%,#111 32% 45%,#444 47%,#111 50% 100%)}#disc.on{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.fall{position:fixed;top:-30px;pointer-events:none;z-index:4;animation:fall linear forwards}@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}.petal{width:14px;height:12px;border-radius:100% 0 100% 30%;background:#ffb7c9;border:1px solid #f08ca8}.petal:nth-of-type(3n){width:10px;height:9px;background:#ffd3de}.petal:nth-of-type(4n){width:18px;height:15px}.paw{position:absolute;pointer-events:none;z-index:7;animation:fade .8s forwards}@keyframes fade{to{opacity:0;transform:translateY(-30px)}}</style>
 <button id="disc" aria-label="Play or stop music" aria-pressed="false">♪</button>
 <script>
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -152,7 +152,7 @@ $('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.write
 let ctx,timer,n=0;const N=[523,659,784,880,784,659,587,440];
 $('disc').onclick=()=>{const d=$('disc');if(timer){clearInterval(timer);timer=0}else{ctx=ctx||new AudioContext();ctx.resume();timer=setInterval(()=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.value=N[n++%N.length];g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.7)},360)}d.classList.toggle('on',!!timer);d.setAttribute('aria-pressed',!!timer)};
 function drop(cls,txt,x,y){const s=document.createElement('span');s.className=cls;s.textContent=txt;s.setAttribute('aria-hidden','true');s.style.left=x;if(y)s.style.top=y;else s.style.animationDuration=7+Math.random()*6+'s';document.body.append(s);s.onanimationend=()=>s.remove()}
-if(!calm){setInterval(()=>{if(!document.hidden)drop('fall',['✿','★','✦','🐾'][Math.random()*4|0],Math.random()*95+'vw')},800);addEventListener('click',e=>drop('paw','🐾',e.pageX-10+'px',e.pageY-14+'px'))}
+if(!calm){setInterval(()=>{if(!document.hidden)drop('fall petal','',Math.random()*95+'vw')},350);addEventListener('click',e=>drop('paw','🐾',e.pageX-10+'px',e.pageY-14+'px'))}
 </script>
 <script>
 // Live counts: works when the site is on your own hosting
