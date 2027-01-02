@@ -92,21 +92,24 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 </div></section>
 
 <style>
-#ranks{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px}
-#ranks li{display:flex;align-items:center;gap:6px;min-width:0;background:#232428;color:#fff;border-radius:99px;padding:4px 10px 4px 6px;font-size:12px;line-height:1.3}
-#ranks .medal{min-width:16px;text-align:center}
-#ranks .face{width:28px;height:28px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
-#ranks .face img{width:100%;height:100%;object-fit:cover}
-#ranks .who{min-width:0}
-#ranks b,#ranks small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ranks small{color:#b5bac1}
+.ranks{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px}
+.ranks li{display:flex;align-items:center;gap:6px;min-width:0;background:#232428;color:#fff;border-radius:99px;padding:4px 10px 4px 6px;font-size:12px;line-height:1.3}
+.ranks .medal{min-width:16px;text-align:center}
+.ranks .face{width:28px;height:28px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+.ranks .face img{width:100%;height:100%;object-fit:cover}
+.ranks .who{min-width:0}
+.ranks b,.ranks small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranks small{color:#b5bac1}
 </style>
 <style>.vp{display:flex;align-items:center;gap:8px;margin-top:8px;min-width:0}.vp img{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);flex:none}.vp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
 <section id="voice" hidden><h2><small>ボイス</small>In voice now</h2>
 <div class="grid" id="vcs"></div></section>
 
 <section id="top"><h2><small>ランキング</small>Top chatters today</h2>
-<div class="card"><ol id="ranks"></ol><p id="rankinfo" style="text-align:center">The ranking is coming soon.</p></div></section>
+<div class="card"><ol id="ranks" class="ranks"></ol><p id="rankinfo" style="text-align:center">The ranking is coming soon.</p></div></section>
+
+<section id="week"><h2><small>しゅうかん</small>Top chatters this week</h2>
+<div class="card"><ol id="weekranks" class="ranks"></ol><p id="weekinfo" style="text-align:center">The weekly ranking is coming soon.</p></div></section>
 
 <section id="staff"><h2><small>スタッフ</small>Staff</h2>
 <div class="grid" style="text-align:center">
@@ -150,7 +153,8 @@ counts();setInterval(counts,60000);
 <script>
 // Daily ranking, written to leaderboard.json by GitHub Actions
 async function ranks(){try{const r=await fetch('https://raw.githubusercontent.com/haijok/haijok.github.io/main/leaderboard.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
-document.getElementById('ranks').replaceChildren(...d.top.map((m,i)=>{const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};const li=el('li'),face=el('div','face','🐱');if(m.avatar){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=m.avatar}const who=el('div','who');who.append(el('b','',m.name),el('small','',m.messages+' msgs'));li.title=m.name;li.append(el('span','medal',['🥇','🥈','🥉'][i]||i+1),face,who);return li}));
+const show=(id,list)=>document.getElementById(id).replaceChildren(...list.map((m,i)=>{const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};const li=el('li'),face=el('div','face','🐱');if(m.avatar){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=m.avatar}const who=el('div','who');who.append(el('b','',m.name),el('small','',m.messages+' msgs'));li.title=m.name;li.append(el('span','medal',['🥇','🥈','🥉'][i]||i+1),face,who);return li}));
+show('ranks',d.top);if(d.week){show('weekranks',d.week.top);document.getElementById('weekinfo').textContent='Since Monday '+d.week.start+' · updated '+d.date+' '+d.updated}
 document.getElementById('rankinfo').textContent=(d.top.length?'':'No messages yet. ')+d.date+' · updated '+d.updated}catch{}}
 ranks();setInterval(ranks,300000);
 </script>
