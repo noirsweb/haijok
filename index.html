@@ -57,6 +57,9 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 <div id="live" class="row" hidden style="margin:0 18px 30px">
 <div class="card"><b class="pop" id="on"></b> 🟢 online now</div>
 <div class="card"><b class="pop" id="all"></b> 🐾 members</div></div>
+<div class="card" id="song" style="max-width:420px;margin:0 auto 30px;width:calc(100% - 36px);text-align:center;padding:12px">
+<b class="pop">🌸 10CM · Spring Snow</b><div style="margin-top:8px;height:220px"><div id="yt"></div></div>
+<a id="ytlink" href="https://www.youtube.com/watch?v=BCaIO1yELbQ" target="_blank" rel="noopener" style="font-size:12px">Open on YouTube</a></div>
 <div class="tape" aria-hidden="true"><span id="tp"></span></div>
 
 <section id="about"><h2><small>じこしょうかい</small>About us</h2>
@@ -149,8 +152,6 @@ $('tp').textContent='★ WELCOME ★ ようこそ ★ NYA~ ★ HAIJOK '.repeat(1
 const F=[['大吉','Great luck! Someone will love your meme.'],['中吉','Good luck. A new friend is near.'],['小吉','Small luck. Snacks taste extra good.'],['吉','Nice day for game night.'],['末吉','Luck arrives later. Take a cat nap.']];
 $('draw').onclick=()=>{const f=F[Math.random()*F.length|0];$('box').classList.remove('shake');void $('box').offsetWidth;$('box').classList.add('shake');$('slip').textContent=f[0];$('msg').textContent=f[1]};
 $('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('https://discord.gg/haijok');b.textContent='Copied!'}catch{b.textContent='Select the link above'}};
-let ctx,timer,n=0;const N=[523,659,784,880,784,659,587,440];
-$('disc').onclick=()=>{const d=$('disc');if(timer){clearInterval(timer);timer=0}else{ctx=ctx||new AudioContext();ctx.resume();timer=setInterval(()=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.value=N[n++%N.length];g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.7)},360)}d.classList.toggle('on',!!timer);d.setAttribute('aria-pressed',!!timer)};
 function drop(cls,txt,x,y){const s=document.createElement('span');s.className=cls;s.textContent=txt;s.setAttribute('aria-hidden','true');s.style.left=x;if(y)s.style.top=y;else s.style.animationDuration=7+Math.random()*6+'s';document.body.append(s);s.onanimationend=()=>s.remove()}
 if(!calm){setInterval(()=>{if(!document.hidden)drop('fall petal','',Math.random()*95+'vw')},350);addEventListener('click',e=>drop('paw','🐾',e.pageX-10+'px',e.pageY-14+'px'))}
 </script>
@@ -177,6 +178,23 @@ const d=await r.json(),people={};(d.members||[]).forEach(m=>{if(m.channel_id)(pe
 const cards=(d.channels||[]).filter(c=>people[c.id]).sort((a,b)=>a.position-b.position).map(c=>{const card=document.createElement('div');card.className='card';const n=document.createElement('b');n.textContent='🔊 '+c.name;const p=document.createElement('p');p.textContent='🟢 '+people[c.id].length+' in voice';card.append(n,p,...people[c.id].map(m=>{const row=document.createElement('div');row.className='vp';const img=document.createElement('img');img.alt='';img.onerror=()=>img.remove();img.src=m.avatar_url;const who=document.createElement('span');who.textContent=m.nick||m.username;row.append(img,who);return row}));return card});
 document.getElementById('vcs').replaceChildren(...cards);box.hidden=!cards.length}catch{box.hidden=true}}
 voice();setInterval(voice,60000);
+</script>
+<style>#enter{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff0f4f5;text-align:center;padding:20px}#enter[hidden]{display:none}#enter .plain{background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:var(--ink)}#yt{width:100%;height:220px;border:0;border-radius:12px}</style>
+<div id="enter" role="dialog" aria-label="Welcome" hidden><div style="font-size:64px">🌸</div><h2 style="margin:0">ようこそ<br>HAIJOK</h2><button class="btn" id="go">Enter HAIJOK 🌸</button><button class="plain" id="quiet">Enter without music</button></div>
+<script>
+// Background song through the official YouTube player; browsers need a tap before sound
+(()=>{const $=i=>document.getElementById(i),disc=$('disc');let player,ready=false,wanted=false,playing=false;
+const show=on=>{playing=on;disc.classList.toggle('on',on);disc.setAttribute('aria-pressed',on);disc.textContent=on?'❚❚':'♪'};
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:'BCaIO1yELbQ',playerVars:{playsinline:1,rel:0},events:{
+onReady:()=>{ready=true;if(wanted)player.playVideo()},
+onStateChange:e=>{if(e.data===0){player.seekTo(0);player.playVideo()}else if(e.data===1){wanted=true;show(true)}else if(e.data===2)show(false)},
+onError:()=>{$('ytlink').textContent='This song cannot play here. Open it on YouTube'}}})};
+const play=()=>{wanted=true;if(ready)player.playVideo()};
+disc.onclick=()=>{if(playing){wanted=false;player.pauseVideo()}else play()};
+const close=()=>{$('enter').hidden=true;document.body.style.overflow=''};
+$('enter').hidden=false;document.body.style.overflow='hidden';$('go').focus();
+$('go').onclick=()=>{play();close()};$('quiet').onclick=close;
+const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t)})();
 </script>
 </body>
 </html>
