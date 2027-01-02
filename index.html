@@ -48,7 +48,7 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 .tape span{display:inline-block;animation:run 24s linear infinite;font-family:'Mochiy Pop One'}
 @keyframes run{to{transform:translateX(-50%)}}
 </style>
-<nav><a href="#home">★ HAIJOK</a><a href="#about">About</a><a href="#rules">Rules</a><a href="#roles">Roles</a><a href="#rooms">Channels</a><a href="#top">Ranking</a><a href="#staff">Staff</a><a href="#games">Games</a><a href="#luck">Fortune</a><a href="#join">Join</a></nav>
+<nav><a href="#home">★ HAIJOK</a><a href="#about">About</a><a href="#rules">Rules</a><a href="#roles">Roles</a><a href="#rooms">Channels</a><a href="#top">Ranking</a><a href="#staff">Staff</a><a href="#luck">Fortune</a><a href="#join">Join</a></nav>
 <section class="hero" id="home">
 <h1><img src="banner.jpg" alt="HAIJOK banner with sticker cats, stars and grid paper"></h1>
 <p>ようこそ！ Welcome to HAIJOK, an Asian Discord server for chatting, sharing and being a little silly.<br><small>★ Since 21 May 2026 ★</small></p>
@@ -120,26 +120,6 @@ nav a:first-child{font-family:'Mochiy Pop One';font-size:17px}
 <section id="week"><h2><small>しゅうかん</small>Top chatters this week</h2>
 <div class="card"><ol id="weekranks" class="ranks"></ol><p id="weekinfo" style="text-align:center">The weekly ranking is coming soon.</p></div></section>
 
-<style>
-#games .card{text-align:center;margin-bottom:22px;max-width:420px;margin-inline:auto}
-#games .btn{padding:7px 18px;font-size:13px}
-#board{display:grid;grid-template-columns:repeat(8,1fr);border:3px solid var(--ink);border-radius:14px;overflow:hidden;margin:10px 0}
-.sq{aspect-ratio:1;border:0;padding:0;background:#fff;font-size:min(9vw,34px);line-height:1;cursor:pointer;min-width:0;color:var(--ink);font-family:serif}
-.sq.dark{background:var(--pink)}
-.sq.white{color:#fff;text-shadow:-1px -1px 0 #141414,1px -1px 0 #141414,-1px 1px 0 #141414,1px 1px 0 #141414}
-.sq.sel{background:#ffe27a}
-.sq.to{box-shadow:inset 0 0 0 4px #141414aa}
-#ttt,#mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:10px auto}
-#mem{grid-template-columns:repeat(4,1fr);max-width:320px}
-.tile{aspect-ratio:1;border:3px solid var(--ink);border-radius:18px;background:#fff;font-size:30px;cursor:pointer;box-shadow:3px 4px 0 var(--ink);min-width:0;padding:0}
-.tile.got{background:var(--pink)}
-</style>
-<section id="games"><h2><small>あそぼ</small>Mini games</h2>
-<div class="card"><h3>♟️ Cat Chess</h3><div id="board"></div><p id="chessmsg" aria-live="polite">Loading…</p><button class="btn" id="chessnew">New game</button></div>
-<div class="card"><h3>🐾 Paw Tic-Tac-Toe</h3><div id="ttt"></div><p id="tttmsg" aria-live="polite"></p><button class="btn" id="tttnew">New game</button></div>
-<div class="card"><h3>🌸 Memory Match</h3><div id="mem"></div><p id="memmsg" aria-live="polite"></p><button class="btn" id="memnew">New game</button></div>
-</section>
-
 <section id="staff"><h2><small>スタッフ</small>Staff</h2>
 <div class="grid" style="text-align:center">
 <div class="card"><h3>👑</h3><p><b>Owner</b><br>Name coming soon</p></div>
@@ -198,7 +178,5 @@ const cards=(d.channels||[]).filter(c=>people[c.id]).sort((a,b)=>a.position-b.po
 document.getElementById('vcs').replaceChildren(...cards);box.hidden=!cards.length}catch{box.hidden=true}}
 voice();setInterval(voice,60000);
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="games.js"></script>
 </body>
 </html>
