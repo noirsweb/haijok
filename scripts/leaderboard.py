@@ -12,7 +12,7 @@ HIDE = set()                        # user IDs (as text) who don't want to be li
 def get(path, token):
     req = urllib.request.Request(API + path, headers={
         "Authorization": "Bot " + token,
-        "User-Agent": "DiscordBot (https://github.com/noirsweb/haijok, 1.0)"})
+        "User-Agent": "DiscordBot (https://github.com/haijok/haijok.github.io, 1.0)"})
     for _ in range(8):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:

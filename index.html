@@ -145,7 +145,7 @@ counts();setInterval(counts,60000);
 </script>
 <script>
 // Daily ranking, written to leaderboard.json by GitHub Actions
-async function ranks(){try{const r=await fetch('https://raw.githubusercontent.com/noirsweb/haijok/main/leaderboard.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+async function ranks(){try{const r=await fetch('https://raw.githubusercontent.com/haijok/haijok.github.io/main/leaderboard.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
 document.getElementById('ranks').replaceChildren(...d.top.map((m,i)=>{const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};const li=el('li'),face=el('div','face','🐱');if(m.avatar){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=m.avatar}const who=el('div','who');who.append(el('b','',m.name),el('small','',m.messages+' msgs'));li.title=m.name;li.append(el('span','medal',['🥇','🥈','🥉'][i]||i+1),face,who);return li}));
 document.getElementById('rankinfo').textContent=(d.top.length?'':'No messages yet. ')+d.date+' · updated '+d.updated}catch{}}
 ranks();setInterval(ranks,300000);
